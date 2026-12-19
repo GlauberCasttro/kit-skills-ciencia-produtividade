@@ -1,6 +1,6 @@
 # Kit de Skills — Ciência, Epidemiologia e Produtividade Geral
 
-Pacote curado com **110 skills** selecionadas para pesquisa científica, epidemiologia, bioestatística e produtividade universal no dia a dia.
+Pacote curado com **111 skills** selecionadas para pesquisa científica, epidemiologia, bioestatística e produtividade universal no dia a dia.
 
 ## Como baixar e instalar
 
@@ -18,7 +18,7 @@ cp -r skills/* ~/.claude/skills/        # se usar Claude Code
 cp -r skills/* ~/.gemini/config/skills/ # se usar Antigravity / Gemini
 ```
 
-> **Dica de ouro:** comece usando `find-skills` (para descobrir novas skills), `skill-router` (quando não souber qual skill usar) e `anti-sycophancy` (para respostas mais críticas e rigorosas).
+> **Dica de ouro:** comece digitando **`/menu`** (ou simplesmente `menu`) para navegar por todas as categorias de forma interativa! Use também `find-skills` (para descobrir novas skills), `skill-router` (quando não souber qual skill usar) e `anti-sycophancy` (para respostas mais críticas e rigorosas).
 
 ---
 
@@ -59,6 +59,7 @@ cp -r skills/* ~/.gemini/config/skills/ # se usar Antigravity / Gemini
 
 ## 3. Descoberta e Gestão de Skills
 
+- **`menu`** — Menu interativo em português com todas as 9 categorias e exemplos práticos de uso (digite `/menu` a qualquer momento).
 - **`find-skills`** — Procura e ajuda a instalar novas skills sempre que precisar fazer algo novo.
 - **`skill-scout`** — Busca skills prontas (locais, marketplace, GitHub e web) antes de criar do zero.
 - **`skill-router`** — Entrevista o usuário quando ele não sabe qual skill usar e recomenda a melhor.
