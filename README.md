@@ -1,6 +1,6 @@
 # Kit de Skills — Ciência, Epidemiologia e Produtividade Geral
 
-Pacote curado com **111 skills** selecionadas para pesquisa científica, epidemiologia, bioestatística e produtividade universal no dia a dia.
+Pacote curado com **112 skills** selecionadas para pesquisa científica, epidemiologia, bioestatística e produtividade universal no dia a dia.
 
 ## Como baixar e instalar
 
@@ -60,6 +60,7 @@ cp -r skills/* ~/.gemini/config/skills/ # se usar Antigravity / Gemini
 ## 3. Descoberta e Gestão de Skills
 
 - **`menu`** — Menu interativo em português com todas as 9 categorias e exemplos práticos de uso (digite `/menu` a qualquer momento).
+- **`skill-creator-antigravity`** — Versão oficial do `skill-creator` da Anthropic adaptada 100% para o Antigravity (cria, valida, testa com evals e otimiza novas skills).
 - **`find-skills`** — Procura e ajuda a instalar novas skills sempre que precisar fazer algo novo.
 - **`skill-scout`** — Busca skills prontas (locais, marketplace, GitHub e web) antes de criar do zero.
 - **`skill-router`** — Entrevista o usuário quando ele não sabe qual skill usar e recomenda a melhor.
