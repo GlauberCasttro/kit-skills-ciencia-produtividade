@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\Pedidos.Dominio\Pedidos.Dominio.csproj" />
+    <ProjectReference Include="..\Pedidos.Infra\Pedidos.Infra.csproj" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+</Project>

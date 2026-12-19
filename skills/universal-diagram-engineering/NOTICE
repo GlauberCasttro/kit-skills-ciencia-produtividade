@@ -1,0 +1,7 @@
+universal-diagram-engineering
+Componentes e referências de terceiros:
+
+- floorplan (MIT) - (c) 2026 Hayden Smith - https://github.com/haydenschmitty/floorplan
+  Os tokens visuais dos estilos "SVG livre" e "Diagrama vivo" (cores, raios, espessuras
+  de traço, tipografia, tracejado do flow) derivam de floorplan/assets/viewer.html,
+  lidos a partir de ~/Repositorios/diagramas-vivos/assets/tokens.css e diagrama.css.

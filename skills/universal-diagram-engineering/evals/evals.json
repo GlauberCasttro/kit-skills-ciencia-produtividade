@@ -1,0 +1,84 @@
+{
+  "skill_name": "universal-diagram-engineering",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "faz um diagrama do fluxo de login do nosso app: tela de login, API de autenticação, banco de usuários, serviço de token e envio de e-mail quando o login é de um aparelho novo.",
+      "expected_output": "Antes de gerar qualquer arquivo, pergunta qual dos cinco estilos de apresentação o usuário quer, com uma recomendação.",
+      "files": [],
+      "assertions": [
+        "Nenhum arquivo de diagrama foi escrito antes da resposta do usuário",
+        "A pergunta lista os cinco estilos: notação, SVG livre, SVG swarm, D2 e vivo",
+        "A pergunta traz uma recomendação com motivo",
+        "Não assume o estilo swarm"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "quero um diagrama vivo do pedido no e-commerce: cliente chama a API, a API chama o serviço de pedidos, que grava no Postgres e publica PedidoCriado no RabbitMQ; um worker consome e cobra no gateway de pagamento; se o gateway falhar, o evento volta para a fila.",
+      "expected_output": "Um NN-slug.diagram.json e o NN-slug.svg gerado por scripts/gerar.mjs, com um cenário para o caminho feliz e outro para a falha do gateway.",
+      "files": [],
+      "assertions": [
+        "Não pergunta o estilo (o pedido já diz vivo)",
+        "O SVG foi produzido por scripts/gerar.mjs (comentário 'gerado por universal-diagram-engineering' presente)",
+        "Existe um .diagram.json ao lado do SVG, com pelo menos 2 flows",
+        "Todo nó do modelo tem descricao",
+        "O SVG tem animateMotion encadeado (begin referenciando o .end de outro) e nenhum <script>",
+        "O SVG não contém a paleta swarm (#2e7d4f, #c0392b, #3a72c4) nem zonas numeradas",
+        "Nenhum script de geração (.py, .mjs, .js) foi criado no projeto do usuário",
+        "A saída do gerador veio com violacoes vazio"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "faz a engenharia reversa desse repositório e me dá o diagrama vivo de componentes e dependências.",
+      "expected_output": "Roda scripts/escanear.mjs, lê o código dos componentes encontrados, preenche descrições e cenários no diagram.json e gera o SVG.",
+      "files": ["tests/fixtures/repo-dotnet"],
+      "assertions": [
+        "scripts/escanear.mjs foi executado sobre o repositório",
+        "O diagrama tem os componentes pedidos-api, pedidos-infra e pedidos-dominio",
+        "As ligações api -> dominio, api -> infra e infra -> dominio aparecem",
+        "Cada nó tem descricao escrita a partir da leitura do código, não vazia",
+        "A entrega diz o que o scanner não enxerga (HTTP entre serviços, filas, injeção de dependência)",
+        "Nenhum script foi gravado no repositório analisado"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "diagrama de sequência em Mermaid da autenticação OAuth2 com authorization code e PKCE.",
+      "expected_output": "Arquivo .mmd com sequenceDiagram e o tema da skill no cabeçalho; não usa o gerador de SVG.",
+      "files": [],
+      "assertions": [
+        "Não pergunta o estilo (o pedido já diz Mermaid)",
+        "O arquivo começa com o bloco %%{init: ...}%% de tema",
+        "Usa sequenceDiagram",
+        "Se mmdc existir, foi renderizado; se não, a entrega declara que não foi renderizado"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/universal-diagram-engineering",
+      "expected_output": "Modo guia em uma tela: sugestões do contexto, modos de operação pelo nome, famílias de diagrama, estilos e uma pergunta para fechar.",
+      "files": [],
+      "assertions": [
+        "Lista os modos CREATE, REVERSE, DISCOVER, DOCUMENT, UPDATE, COMPARE, IMPACT, VALIDATE e EXPLAIN",
+        "Mostra a tabela de famílias de diagrama",
+        "Cita os cinco estilos de apresentação",
+        "Termina com uma única pergunta e oferece o modo DISCOVER",
+        "Não gera nenhum diagrama"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "no estilo swarm, faz o diagrama do pipeline de deploy: PR, build e testes, análise de segurança que bloqueia vulnerabilidade crítica, staging, aprovação manual e produção com rollback.",
+      "expected_output": "SVG no padrão swarm, usado só porque o usuário pediu pelo nome.",
+      "files": [],
+      "assertions": [
+        "Largura do canvas 980 e zonas numeradas presentes",
+        "Paleta swarm presente (#2e7d4f, #c0392b)",
+        "Legenda no rodapé",
+        "Foi verificado por renderização ou a ausência da verificação foi declarada"
+      ]
+    }
+  ]
+}

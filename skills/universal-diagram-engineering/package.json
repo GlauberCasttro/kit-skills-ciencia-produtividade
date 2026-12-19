@@ -1,0 +1,9 @@
+{
+  "name": "universal-diagram-engineering",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test tests/*.test.mjs", "exemplos": "node scripts/gerar.mjs exemplos/01-pedido.diagram.json --saida exemplos && node scripts/gerar.mjs exemplos/02-agente.diagram.json --saida exemplos" },
+  "dependencies": { "elkjs": "0.9.3" }
+}

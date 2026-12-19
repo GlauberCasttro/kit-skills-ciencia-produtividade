@@ -1,0 +1,144 @@
+{
+  "titulo": "Pedido: da requisição ao pagamento",
+  "subtitulo": "Exemplo da skill. O cliente cria um pedido; a API grava, publica o evento e um worker cobra no gateway.",
+  "tema": "escuro",
+  "nos": [
+    {
+      "id": "cliente",
+      "nome": "Cliente",
+      "descricao": "App ou site que cria o pedido.",
+      "tipo": "ator"
+    },
+    {
+      "id": "api",
+      "nome": "API de Pedidos",
+      "descricao": "Recebe a requisição, valida o corpo e responde 201.",
+      "tipo": "ui",
+      "rodape": "POST /pedidos"
+    },
+    {
+      "id": "servico",
+      "nome": "Serviço de Pedidos",
+      "descricao": "Regra de negócio: calcula total, reserva estoque e cria o pedido.",
+      "tipo": "servico",
+      "rodape": "3 módulos"
+    },
+    {
+      "id": "banco",
+      "nome": "Banco de Pedidos",
+      "descricao": "Guarda pedidos e o histórico de status.",
+      "tipo": "dados",
+      "rodape": "PostgreSQL"
+    },
+    {
+      "id": "fila",
+      "nome": "Fila de eventos",
+      "descricao": "Transporta PedidoCriado para quem precisa reagir.",
+      "tipo": "fila",
+      "rodape": "RabbitMQ"
+    },
+    {
+      "id": "worker",
+      "nome": "Worker de Pagamento",
+      "descricao": "Consome o evento e cobra o pedido, com até 3 tentativas.",
+      "tipo": "worker"
+    },
+    {
+      "id": "gateway",
+      "nome": "Gateway de pagamento",
+      "descricao": "Serviço externo que autoriza a cobrança.",
+      "tipo": "externo"
+    }
+  ],
+  "arestas": [
+    {
+      "id": "e1",
+      "de": "cliente",
+      "para": "api",
+      "tipo": "http",
+      "rotulo": "POST /pedidos"
+    },
+    {
+      "id": "e2",
+      "de": "api",
+      "para": "servico",
+      "tipo": "chamada"
+    },
+    {
+      "id": "e3",
+      "de": "servico",
+      "para": "banco",
+      "tipo": "dados",
+      "rotulo": "grava"
+    },
+    {
+      "id": "e4",
+      "de": "servico",
+      "para": "fila",
+      "tipo": "evento",
+      "rotulo": "PedidoCriado"
+    },
+    {
+      "id": "e5",
+      "de": "fila",
+      "para": "worker",
+      "tipo": "evento"
+    },
+    {
+      "id": "e6",
+      "de": "worker",
+      "para": "gateway",
+      "tipo": "http",
+      "rotulo": "cobra"
+    },
+    {
+      "id": "e7",
+      "de": "worker",
+      "para": "banco",
+      "tipo": "dados",
+      "rotulo": "status pago"
+    },
+    {
+      "id": "e8",
+      "de": "worker",
+      "para": "fila",
+      "tipo": "falha",
+      "rotulo": "reenfileira",
+      "retorno": true
+    }
+  ],
+  "flows": [
+    {
+      "id": "feliz",
+      "nome": "Pedido pago",
+      "passos": [
+        "e1",
+        "e2",
+        [
+          "e3",
+          "e4"
+        ],
+        "e5",
+        "e6"
+      ]
+    },
+    {
+      "id": "status",
+      "nome": "Worker confirma o pagamento",
+      "passos": [
+        "e5",
+        "e7"
+      ]
+    },
+    {
+      "id": "retry",
+      "nome": "Gateway falha e o evento volta para a fila",
+      "passos": [
+        "e5",
+        "e8",
+        "e5",
+        "e6"
+      ]
+    }
+  ]
+}

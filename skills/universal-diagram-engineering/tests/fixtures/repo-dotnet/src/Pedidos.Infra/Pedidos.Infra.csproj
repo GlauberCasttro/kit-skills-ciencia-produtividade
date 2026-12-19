@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <ItemGroup><ProjectReference Include="..\Pedidos.Dominio\Pedidos.Dominio.csproj" /><PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.0" /></ItemGroup>
+</Project>

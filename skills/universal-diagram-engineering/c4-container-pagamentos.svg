@@ -1,0 +1,160 @@
+<svg viewBox="0 0 980 730" width="980" height="730" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, sans-serif">
+<title id="t">C4 Container — Plataforma de Pagamentos e Checkout</title>
+<desc id="d">Diagrama C4 de nível Container mostrando canais de entrada, microsserviços de aplicação, armazenamento persistente e sistemas externos de pagamento e antifraude.</desc>
+<style>
+  .box{fill:#ffffff;stroke:#c9c9c2;stroke-width:1.4;}
+  .zone{fill:none;stroke:#e0e0d8;stroke-width:1;stroke-dasharray:4 4;}
+  .znum{fill:#2e7d4f;font-size:13px;font-weight:700;}
+  .zttl{fill:#1d1d1b;font-size:15px;font-weight:700;}
+  .lbl{fill:#1d1d1b;font-size:13px;font-weight:600;}
+  .lblc{fill:#ffffff;font-size:13.5px;font-weight:700;}
+  .sub{fill:#6b6b66;font-size:10.5px;}
+  .subc{fill:#eafaf0;font-size:10px;}
+  .gate{fill:#ffffff;stroke:#c0392b;stroke-width:2;}
+  .orch{fill:#2e7d4f;stroke:#2e7d4f;}
+  .mem{fill:#ffffff;stroke:#3a72c4;stroke-width:1.6;}
+  .memt{fill:#3a72c4;font-size:11px;font-weight:700;}
+  .e{stroke:#6b6b66;stroke-width:1.8;fill:none;}
+  .eg{stroke:#2e7d4f;stroke-width:2.2;fill:none;}
+  .eb{stroke:#c0392b;stroke-width:2;fill:none;stroke-dasharray:6 4;}
+  .tag{fill:#6b6b66;font-size:10.5px;}
+  .gtag{fill:#2e7d4f;font-size:10.5px;font-weight:700;}
+  .rtag{fill:#c0392b;font-size:10.5px;font-weight:700;}
+</style>
+<defs>
+  <marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b6b66"/></marker>
+  <marker id="ag" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d4f"/></marker>
+  <marker id="ab" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+</defs>
+<rect x="0" y="0" width="980" height="730" fill="#ffffff"/>
+<text x="490" y="30" text-anchor="middle" class="zttl" style="font-size:18px">C4 Container — Plataforma de Pagamentos e Checkout</text>
+
+<!-- ZONA 1: Atores, Canais e Fronteira de Entrada -->
+<rect class="zone" x="16" y="50" width="948" height="130" rx="10"/>
+<text x="30" y="72" class="znum">1 · Entrada &amp; Borda</text>
+<text x="172" y="72" class="zttl">atores e containers cliente acessam a plataforma via gateway</text>
+
+<!-- Cliente (Ator) -->
+<rect class="box" x="40" y="96" width="180" height="58" rx="29" stroke-dasharray="3 3"/>
+<text x="130" y="119" text-anchor="middle" class="lbl" style="font-size:12px">Cliente Comprador</text>
+<text x="130" y="137" text-anchor="middle" class="sub">[Person] inicia compra</text>
+
+<!-- Web / Mobile SPA -->
+<rect class="box" x="280" y="96" width="210" height="58" rx="8" stroke-dasharray="3 3"/>
+<text x="385" y="119" text-anchor="middle" class="lbl" style="font-size:12px">Checkout SPA / Mobile App</text>
+<text x="385" y="137" text-anchor="middle" class="sub">[Container: React / Swift]</text>
+
+<!-- API Gateway + WAF (Gate) -->
+<rect class="gate" x="560" y="96" width="240" height="58" rx="8" stroke-dasharray="3 3"/>
+<text x="680" y="119" text-anchor="middle" class="lbl" style="font-size:12px">API Gateway &amp; Auth</text>
+<text x="680" y="137" text-anchor="middle" class="sub" fill="#c0392b">GATE: [Envoy / OAuth2 + Rate Limit]</text>
+
+<line x1="220" y1="125" x2="280" y2="125" class="eg" marker-end="url(#ag)"/>
+<text x="250" y="116" text-anchor="middle" class="gtag">HTTPS</text>
+
+<line x1="490" y1="125" x2="560" y2="125" class="eg" marker-end="url(#ag)"/>
+<text x="525" y="116" text-anchor="middle" class="gtag">JSON/TLS</text>
+
+<!-- ZONA 2: Fronteira do Sistema - Containers de Aplicação e Sistemas Externos -->
+<rect class="zone" x="16" y="196" width="948" height="252" rx="10"/>
+<text x="30" y="218" class="znum">2 · Containers Core &amp; Externos</text>
+<text x="242" y="218" class="zttl">orquestração de pagamento, antifraude síncrono e workers assíncronos</text>
+
+<!-- Ator Principal: Payment Orchestrator API -->
+<rect class="orch" x="385" y="252" width="210" height="62" rx="8"/>
+<text x="490" y="276" text-anchor="middle" class="lblc">Payment Core Service</text>
+<text x="490" y="296" text-anchor="middle" class="subc">[Container: Go / gRPC &amp; REST]</text>
+
+<!-- Antifraude Gate -->
+<rect class="gate" x="36" y="252" width="214" height="62" rx="8" stroke-dasharray="3 3"/>
+<text x="143" y="276" text-anchor="middle" class="lbl" style="font-size:12px">Risk &amp; Anti-Fraud Engine</text>
+<text x="143" y="296" text-anchor="middle" class="sub" fill="#c0392b">GATE: [Container: Python / Score ML]</text>
+
+<!-- Sistema Externo: Adquirente / PSP -->
+<rect class="gate" x="730" y="252" width="214" height="62" rx="8" stroke-dasharray="3 3"/>
+<text x="837" y="276" text-anchor="middle" class="lbl" style="font-size:12px">Adquirente / Gateway PSP</text>
+<text x="837" y="296" text-anchor="middle" class="sub" fill="#c0392b">GATE: [External System: Stripe/Adyen]</text>
+
+<!-- Containers Assíncronos (Linha 2 da Zona 2) -->
+<!-- Ledger Service -->
+<rect class="box" x="96" y="372" width="220" height="58" rx="8" stroke-dasharray="3 3"/>
+<text x="206" y="395" text-anchor="middle" class="lbl" style="font-size:12px">Settlement &amp; Ledger Worker</text>
+<text x="206" y="413" text-anchor="middle" class="sub">[Container: Go Consumer / Conciliação]</text>
+
+<!-- Notification Worker -->
+<rect class="box" x="628" y="372" width="220" height="58" rx="8" stroke-dasharray="3 3"/>
+<text x="738" y="395" text-anchor="middle" class="lbl" style="font-size:12px">Webhook &amp; Notification Worker</text>
+<text x="738" y="413" text-anchor="middle" class="sub">[Container: Node.js / E-mail &amp; Callback]</text>
+
+<!-- Seta entrando na Zona 2 contornando o título pela direita -->
+<path d="M680,154 L680,185 L750,185 L750,235 L490,235 L490,252" class="eg" marker-end="url(#ag)"/>
+<text x="815" y="189" text-anchor="middle" class="gtag">POST /v1/payments</text>
+
+<!-- Payment Core -> Antifraude -->
+<line x1="385" y1="274" x2="250" y2="274" class="eg" marker-end="url(#ag)"/>
+<text x="317" y="265" text-anchor="middle" class="gtag">1. avalia risco (gRPC)</text>
+
+<line x1="250" y1="294" x2="385" y2="294" class="eb" marker-end="url(#ab)"/>
+<text x="317" y="311" text-anchor="middle" class="rtag">score alto → bloqueia</text>
+
+<!-- Payment Core -> Adquirente -->
+<line x1="595" y1="274" x2="730" y2="274" class="eg" marker-end="url(#ag)"/>
+<text x="662" y="265" text-anchor="middle" class="gtag">2. autoriza (mTLS)</text>
+
+<line x1="730" y1="294" x2="595" y2="294" class="eb" marker-end="url(#ab)"/>
+<text x="662" y="311" text-anchor="middle" class="rtag">recusa / timeout</text>
+
+<!-- ZONA 3: Dados & Mensageria (Data Stores & Brokers) -->
+<rect class="zone" x="16" y="482" width="948" height="172" rx="10"/>
+<text x="30" y="504" class="znum">3 · Dados &amp; Broker</text>
+<text x="168" y="504" class="zttl">containers de estado persistente, cache de idempotência e barramento</text>
+
+<!-- Memória 1: PostgreSQL -->
+<rect class="mem" x="48" y="526" width="276" height="106" rx="8" stroke-dasharray="3 3"/>
+<text x="186" y="547" text-anchor="middle" class="memt">PAYMENTS &amp; LEDGER DB [PostgreSQL]</text>
+<text x="186" y="567" text-anchor="middle" class="sub">• tabelas: payments, transactions, ledger_entries</text>
+<text x="186" y="585" text-anchor="middle" class="sub">• escrita ACID + tabela transactional_outbox</text>
+<text x="186" y="603" text-anchor="middle" class="sub">• lido/escrito por Payment Core e Ledger Worker</text>
+
+<!-- Memória 2: Apache Kafka / Broker -->
+<rect class="mem" x="352" y="526" width="276" height="106" rx="8" stroke-dasharray="3 3"/>
+<text x="490" y="547" text-anchor="middle" class="memt">EVENT STREAMING [Apache Kafka]</text>
+<text x="490" y="567" text-anchor="middle" class="sub">• tópicos: payment.authorized, payment.failed</text>
+<text x="490" y="585" text-anchor="middle" class="sub">• desacopla autorização síncrona do pós-venda</text>
+<text x="490" y="603" text-anchor="middle" class="sub">• aciona Ledger Worker e Notification Worker</text>
+
+<!-- Memória 3: Redis Cluster -->
+<rect class="mem" x="656" y="526" width="276" height="106" rx="8" stroke-dasharray="3 3"/>
+<text x="794" y="547" text-anchor="middle" class="memt">IDEMPOTENCY &amp; CACHE [Redis]</text>
+<text x="794" y="567" text-anchor="middle" class="sub">• lock distribuído por Idempotency-Key (TTL 24h)</text>
+<text x="794" y="585" text-anchor="middle" class="sub">• evita cobrança duplicada em retries do cliente</text>
+<text x="794" y="603" text-anchor="middle" class="sub">• estado de rate-limit consumido pelo API Gateway</text>
+
+<!-- Setas entre Zona 2 e Zona 3 (roteadas à direita do título da Zona 3 em x=660) -->
+<path d="M490,314 L490,464 L660,464 L660,515 L490,515 L490,526" class="eg" marker-end="url(#ag)"/>
+<text x="542" y="335" class="gtag">3. publica evento</text>
+
+<!-- Kafka -> Workers -->
+<path d="M465,464 L465,401 L316,401" class="e" marker-end="url(#a)"/>
+<text x="390" y="393" text-anchor="middle" class="tag">consome tópico</text>
+
+<path d="M515,464 L515,401 L628,401" class="e" marker-end="url(#a)"/>
+<text x="572" y="393" text-anchor="middle" class="tag">consome tópico</text>
+
+<!-- Ledger Worker -> Postgres (contornando título da Zona 3 pela esquerda em x=24) -->
+<path d="M96,401 L26,401 L26,579 L48,579" class="e" marker-end="url(#a)"/>
+<text x="86" y="468" class="tag">4. grava razão (SQL)</text>
+
+<!-- Payment Core -> Redis (via lateral direita em x=910) -->
+<path d="M570,314 L570,342 L910,342 L910,526" class="e" marker-end="url(#a)"/>
+<text x="898" y="468" text-anchor="end" class="tag">SETNX idempotency</text>
+
+<!-- LEGENDA -->
+<line x1="40" y1="674" x2="940" y2="674" stroke="#e2e2da" stroke-width="1"/>
+<line x1="40" y1="698" x2="74" y2="698" class="eg" marker-end="url(#ag)"/><text x="82" y="702" class="tag">fluxo principal / chamada</text>
+<line x1="225" y1="698" x2="259" y2="698" class="eb" marker-end="url(#ab)"/><text x="267" y="702" class="tag">bloqueio / falha</text>
+<rect class="gate" x="390" y="690" width="16" height="14" rx="3"/><text x="412" y="702" class="tag">gate / sistema externo</text>
+<rect class="orch" x="535" y="690" width="16" height="14" rx="3"/><text x="557" y="702" class="tag">container principal</text>
+<rect class="mem" x="665" y="690" width="16" height="14" rx="3"/><text x="687" y="702" class="tag">datastore / broker</text>
+<rect class="box" x="795" y="690" width="16" height="14" rx="3" stroke-dasharray="3 3"/><text x="817" y="702" class="tag">simulado (INFERRED)</text>
+</svg>

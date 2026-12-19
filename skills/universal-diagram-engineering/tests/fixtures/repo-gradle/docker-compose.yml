@@ -1,0 +1,18 @@
+services:
+  api:
+    build: ./app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - banco
+      - fila
+  worker:
+    build:
+      context: ./worker
+    depends_on:
+      fila:
+        condition: service_started
+  banco:
+    image: postgres:16
+  fila:
+    image: rabbitmq:3

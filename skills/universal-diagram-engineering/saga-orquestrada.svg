@@ -1,0 +1,153 @@
+<svg viewBox="0 0 980 730" width="980" height="730" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, sans-serif">
+<title id="t">Padrão Saga Orquestrada — Transação Distribuída e Compensação</title>
+<desc id="d">Fluxo de uma Saga orquestrada de pedido em 3 atos: execução das transações locais, compensação reversa em caso de falha nos gates e persistência do estado e eventos.</desc>
+<style>
+  .box{fill:#ffffff;stroke:#c9c9c2;stroke-width:1.4;}
+  .zone{fill:none;stroke:#e0e0d8;stroke-width:1;stroke-dasharray:4 4;}
+  .znum{fill:#2e7d4f;font-size:13px;font-weight:700;}
+  .zttl{fill:#1d1d1b;font-size:15px;font-weight:700;}
+  .lbl{fill:#1d1d1b;font-size:13px;font-weight:600;}
+  .lblc{fill:#ffffff;font-size:13.5px;font-weight:700;}
+  .sub{fill:#6b6b66;font-size:10.5px;}
+  .subc{fill:#eafaf0;font-size:10px;}
+  .gate{fill:#ffffff;stroke:#c0392b;stroke-width:2;}
+  .orch{fill:#2e7d4f;stroke:#2e7d4f;}
+  .mem{fill:#ffffff;stroke:#3a72c4;stroke-width:1.6;}
+  .memt{fill:#3a72c4;font-size:11px;font-weight:700;}
+  .e{stroke:#6b6b66;stroke-width:1.8;fill:none;}
+  .eg{stroke:#2e7d4f;stroke-width:2.2;fill:none;}
+  .eb{stroke:#c0392b;stroke-width:2;fill:none;stroke-dasharray:6 4;}
+  .tag{fill:#6b6b66;font-size:10.5px;}
+  .gtag{fill:#2e7d4f;font-size:10.5px;font-weight:700;}
+  .rtag{fill:#c0392b;font-size:10.5px;font-weight:700;}
+</style>
+<defs>
+  <marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b6b66"/></marker>
+  <marker id="ag" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2e7d4f"/></marker>
+  <marker id="ab" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+</defs>
+<rect x="0" y="0" width="980" height="730" fill="#ffffff"/>
+<text x="490" y="30" text-anchor="middle" class="zttl" style="font-size:18px">Padrão Saga Orquestrada — Transação Distribuída e Compensação</text>
+
+<!-- ZONA 1 -->
+<rect class="zone" x="16" y="50" width="948" height="220" rx="10"/>
+<text x="30" y="72" class="znum">1 · Execução</text>
+<text x="135" y="72" class="zttl">transações locais em sequência sob comando do orquestrador</text>
+
+<!-- Ator Principal: Saga Orchestrator -->
+<rect class="orch" x="380" y="88" width="220" height="52" rx="8"/>
+<text x="490" y="109" text-anchor="middle" class="lblc">Saga Orchestrator</text>
+<text x="490" y="127" text-anchor="middle" class="subc">coordena passos T1..T4 e compensações</text>
+
+<!-- Passos da Zona 1 -->
+<!-- Caixa 1: Pedido Criado -->
+<rect class="box" x="34" y="185" width="160" height="54" rx="8" stroke-dasharray="3 3"/>
+<text x="114" y="206" text-anchor="middle" class="lbl" style="font-size:12px">T1 · Criar Pedido</text>
+<text x="114" y="224" text-anchor="middle" class="sub">status: PENDENTE</text>
+
+<!-- Caixa 2: Gate Reserva de Estoque -->
+<rect class="gate" x="226" y="185" width="168" height="54" rx="8" stroke-dasharray="3 3"/>
+<text x="310" y="206" text-anchor="middle" class="lbl" style="font-size:12px">T2 · Reservar Estoque</text>
+<text x="310" y="224" text-anchor="middle" class="sub" fill="#c0392b">GATE: saldo disponível?</text>
+
+<!-- Caixa 3: Gate Cobrar Pagamento -->
+<rect class="gate" x="426" y="185" width="168" height="54" rx="8" stroke-dasharray="3 3"/>
+<text x="510" y="206" text-anchor="middle" class="lbl" style="font-size:12px">T3 · Cobrar Cartão</text>
+<text x="510" y="224" text-anchor="middle" class="sub" fill="#c0392b">GATE: pagamento aprovado?</text>
+
+<!-- Caixa 4: Confirmar Entrega -->
+<rect class="box" x="626" y="185" width="160" height="54" rx="8" stroke-dasharray="3 3"/>
+<text x="706" y="206" text-anchor="middle" class="lbl" style="font-size:12px">T4 · Emitir Envio</text>
+<text x="706" y="224" text-anchor="middle" class="sub">agenda despacho</text>
+
+<!-- Pílula 5: Pedido Concluído -->
+<rect class="box" x="818" y="192" width="128" height="40" rx="20" style="stroke:#2e7d4f;stroke-width:2;"/>
+<text x="882" y="216" text-anchor="middle" class="gtag" style="font-size:12px">CONCLUÍDO</text>
+
+<!-- Setas do Orquestrador e caminho feliz -->
+<path d="M380,114 C235,114 114,135 114,185" class="eg" marker-end="url(#ag)"/>
+<text x="235" y="104" text-anchor="middle" class="gtag">1. inicia saga</text>
+
+<line x1="194" y1="212" x2="226" y2="212" class="eg" marker-end="url(#ag)"/>
+<line x1="394" y1="212" x2="426" y2="212" class="eg" marker-end="url(#ag)"/>
+<line x1="594" y1="212" x2="626" y2="212" class="eg" marker-end="url(#ag)"/>
+<line x1="786" y1="212" x2="818" y2="212" class="eg" marker-end="url(#ag)"/>
+
+<!-- Transição entre Zona 1 e Zona 2 -->
+<text x="820" y="290" text-anchor="middle" class="rtag">falha em T2/T3 aciona rollback reverso</text>
+
+<!-- ZONA 2 -->
+<rect class="zone" x="16" y="302" width="948" height="168" rx="10"/>
+<text x="30" y="324" class="znum">2 · Compensação</text>
+<text x="155" y="324" class="zttl">transações compensatórias desfazem efeitos confirmados (C2 → C1)</text>
+
+<!-- Caixa C2: Liberar Estoque -->
+<rect class="gate" x="426" y="382" width="168" height="54" rx="8" stroke-dasharray="3 3"/>
+<text x="510" y="403" text-anchor="middle" class="lbl" style="font-size:12px">C2 · Liberar Estoque</text>
+<text x="510" y="421" text-anchor="middle" class="sub">estorna reserva de T2</text>
+
+<!-- Caixa C1: Cancelar Pedido -->
+<rect class="gate" x="226" y="382" width="168" height="54" rx="8" stroke-dasharray="3 3"/>
+<text x="310" y="403" text-anchor="middle" class="lbl" style="font-size:12px">C1 · Cancelar Pedido</text>
+<text x="310" y="421" text-anchor="middle" class="sub">status: CANCELADO</text>
+
+<!-- Pílula: Saga Abortada -->
+<rect class="gate" x="34" y="389" width="148" height="40" rx="20"/>
+<text x="108" y="413" text-anchor="middle" class="rtag" style="font-size:12px">ABORTADO</text>
+
+<!-- Caixa DLQ / Alerta se compensação falhar -->
+<rect class="gate" x="680" y="382" width="250" height="54" rx="8" stroke-dasharray="3 3"/>
+<text x="805" y="403" text-anchor="middle" class="lbl" style="font-size:12px">Retry + Dead Letter Queue</text>
+<text x="805" y="421" text-anchor="middle" class="sub" fill="#c0392b">GATE: falha em C1/C2 exige intervenção</text>
+
+<!-- Setas de falha descendo da Zona 1 (contornando o título da Zona 2 pela direita) -->
+<path d="M310,239 L310,278 L650,278 L650,350 L310,350 L310,382" class="eb" marker-end="url(#ab)"/>
+<text x="310" y="368" text-anchor="middle" class="rtag">sem estoque → C1</text>
+
+<path d="M510,239 L510,264 L668,264 L668,362 L510,362 L510,382" class="eb" marker-end="url(#ab)"/>
+<text x="565" y="376" text-anchor="middle" class="rtag">cartão recusado → C2</text>
+
+<!-- Setas reversas dentro da Zona 2 -->
+<line x1="426" y1="409" x2="394" y2="409" class="eb" marker-end="url(#ab)"/>
+<line x1="226" y1="409" x2="182" y2="409" class="eb" marker-end="url(#ab)"/>
+<line x1="594" y1="409" x2="680" y2="409" class="eb" marker-end="url(#ab)"/>
+<text x="637" y="400" text-anchor="middle" class="rtag">erro em C2</text>
+
+<!-- Transição entre Zona 2 e Zona 3 -->
+<text x="490" y="486" text-anchor="middle" class="gtag">todos os passos e compensações gravam estado durável</text>
+
+<!-- ZONA 3 -->
+<rect class="zone" x="16" y="498" width="948" height="156" rx="10"/>
+<text x="30" y="520" class="znum">3 · Persistência</text>
+<text x="148" y="520" class="zttl">estado durável garante idempotência e retomada após queda</text>
+
+<!-- Memória 1: Saga Execution Log -->
+<rect class="mem" x="48" y="538" width="276" height="96" rx="8" stroke-dasharray="3 3"/>
+<text x="186" y="559" text-anchor="middle" class="memt">SAGA EXECUTION LOG</text>
+<text x="186" y="578" text-anchor="middle" class="sub">• saga_id, passo atual (RUNNING / COMPENSATING)</text>
+<text x="186" y="596" text-anchor="middle" class="sub">• payload de entrada e respostas de T1..T4</text>
+<text x="186" y="614" text-anchor="middle" class="sub">• permite recovery do orquestrador sem duplicar</text>
+
+<!-- Memória 2: Transactional Outbox -->
+<rect class="mem" x="352" y="538" width="276" height="96" rx="8" stroke-dasharray="3 3"/>
+<text x="490" y="559" text-anchor="middle" class="memt">TRANSACTIONAL OUTBOX</text>
+<text x="490" y="578" text-anchor="middle" class="sub">• grava mudança local + evento na mesma TX</text>
+<text x="490" y="596" text-anchor="middle" class="sub">• evita perda de mensagem entre banco e broker</text>
+<text x="490" y="614" text-anchor="middle" class="sub">• relay publica com entrega at-least-once</text>
+
+<!-- Memória 3: Idempotency Store -->
+<rect class="mem" x="656" y="538" width="276" height="96" rx="8" stroke-dasharray="3 3"/>
+<text x="794" y="559" text-anchor="middle" class="memt">IDEMPOTENCY KEYS</text>
+<text x="794" y="578" text-anchor="middle" class="sub">• chave única por (saga_id, step_id, action)</text>
+<text x="794" y="596" text-anchor="middle" class="sub">• ignora retries duplicados em T1..T4 e C1..C2</text>
+<text x="794" y="614" text-anchor="middle" class="sub">• garante segurança em reprocessamento da DLQ</text>
+
+<!-- LEGENDA -->
+<line x1="40" y1="674" x2="940" y2="674" stroke="#e2e2da" stroke-width="1"/>
+<line x1="40" y1="698" x2="74" y2="698" class="eg" marker-end="url(#ag)"/><text x="82" y="702" class="tag">caminho feliz / avanço</text>
+<line x1="225" y1="698" x2="259" y2="698" class="eb" marker-end="url(#ab)"/><text x="267" y="702" class="tag">falha / compensação</text>
+<rect class="gate" x="400" y="690" width="16" height="14" rx="3"/><text x="422" y="702" class="tag">gate / rollback</text>
+<rect class="orch" x="525" y="690" width="16" height="14" rx="3"/><text x="547" y="702" class="tag">orquestrador</text>
+<rect class="mem" x="645" y="690" width="16" height="14" rx="3"/><text x="667" y="702" class="tag">estado persistente</text>
+<rect class="box" x="785" y="690" width="16" height="14" rx="3" stroke-dasharray="3 3"/><text x="807" y="702" class="tag">domínio inferido (exemplo)</text>
+</svg>

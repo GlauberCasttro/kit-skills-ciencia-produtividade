@@ -1,0 +1,1 @@
+{"name":"@demo/web","dependencies":{"@demo/ui":"workspace:*","react":"18"}}
